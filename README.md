@@ -31,6 +31,12 @@ is only interesting next to what he has done all year.
 Controls in the sidebar change the window size (5 / 10 / 15 / 25 games), the
 season, regular season vs. postseason, and light/dark appearance.
 
+## iPhone widget
+
+The same numbers are also available as a home-screen and lock-screen widget for
+iPhone, built with the free Scriptable app. It needs no Mac or developer
+account. See [`ios/README.md`](ios/README.md) for the two-minute setup.
+
 ## Deploying to Posit Connect
 
 The repository is a self-contained Connect bundle: `manifest.json` declares the
@@ -97,6 +103,12 @@ average is totals-based, a trailing average never plots a partial window, and
 the summary keeps a stable shape when there are no games at all. Regenerate the
 fixture with `python tests/make_fixture.py`.
 
+The widget's tests use the same fixture and need only Node 18 or later:
+
+```bash
+node --test tests/widget/*.test.mjs
+```
+
 ## Layout
 
 | File | Purpose |
@@ -107,6 +119,8 @@ fixture with `python tests/make_fixture.py`.
 | `manifest.json` | Posit Connect bundle manifest |
 | `requirements.txt` | Pinned runtime dependencies |
 | `tests/` | Offline tests and the recorded fixture |
+| `ios/` | iPhone widget (Scriptable) and its setup guide |
+| `tests/widget/` | Node tests and HTML preview for the widget |
 
 ## A note on the data
 
